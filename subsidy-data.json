@@ -5,7 +5,7 @@
     "paymentUrl": "https://ev.or.kr/nportal/buySupprt/initSubsidyPaymentCheckAction.do",
     "priceUrl": "https://ev.or.kr/nportal/buySupprt/initPsLocalCarPirceAction.do"
   },
-  "checkedAt": "2026-12-06T09:49:36+09:00",
+  "checkedAt": "2026-12-06T10:59:04+09:00",
   "year": 2026,
   "vehicleType": "전기승용",
   "allocationBasis": "전기승용 전체",
@@ -102,7 +102,7 @@
       "announced": 5187,
       "received": 5555,
       "selected": 5555,
-      "delivered": 5475,
+      "delivered": 5476,
       "selectionRemaining": 0,
       "remaining": 0,
       "nationalMaxManwon": 648,
