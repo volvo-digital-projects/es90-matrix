@@ -1,19 +1,11 @@
 {
-  "checkedAt": "2026-12-08T08:26:49+09:00",
+  "checkedAt": "2026-12-08T15:58:34+09:00",
   "expectedTrimCount": 26,
   "matchedTrimCount": 26,
   "unmatchedTrimCount": 0,
   "unmatchedTrims": [],
-  "priceChangedTrimCount": 9,
+  "priceChangedTrimCount": 1,
   "priceChangedTrims": [
-    "Hyundai / Premium",
-    "Hyundai / Exclusive",
-    "Hyundai / Calligraphy",
-    "Hyundai / Black Ink",
-    "Genesis / EV",
-    "BMW i5 / eDrive40 M Sport",
-    "BMW iX3 / 50 xDrive M Sport",
-    "BMW iX3 / 50 xDrive M Sport Pro",
     "Mercedes-Benz / 350+"
   ]
 }
