@@ -1,11 +1,9 @@
 {
-  "checkedAt": "2026-12-08T15:58:34+09:00",
+  "checkedAt": "2026-12-09T05:39:10+09:00",
   "expectedTrimCount": 26,
   "matchedTrimCount": 26,
   "unmatchedTrimCount": 0,
   "unmatchedTrims": [],
-  "priceChangedTrimCount": 1,
-  "priceChangedTrims": [
-    "Mercedes-Benz / 350+"
-  ]
+  "priceChangedTrimCount": 0,
+  "priceChangedTrims": []
 }
