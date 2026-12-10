@@ -1,19 +1,19 @@
 {
   "observationDate": "2026-12-10",
-  "observedAt": "2026-12-10T08:00:43+09:00",
-  "total": 1779,
+  "observedAt": "2026-12-10T10:00:52+09:00",
+  "total": 1764,
   "previousDayTotal": 1777,
   "finalUpdateDate": "2026-12-10",
-  "finalUpdateTotal": 1779,
+  "finalUpdateTotal": 1764,
   "byTrim": [
     {
       "trim": "Single Motor Ultra",
-      "count": 970,
+      "count": 957,
       "airSuspension": true
     },
     {
       "trim": "Twin Motor Ultra",
-      "count": 583,
+      "count": 582,
       "airSuspension": true
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "trim": "Single Motor Plus",
-      "count": 49
+      "count": 48
     },
     {
       "trim": "Twin Motor Ultra",
