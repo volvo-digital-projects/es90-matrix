@@ -18560,10 +18560,10 @@ const RESERVATION_DATA = {
   total: 1736,
   previousDayTotal: 1736,
   byTrim: [
-    {trim:'Single Motor Ultra', count:932, airSuspension:true},
+    {trim:'Single Motor Ultra', count:931, airSuspension:true},
     {trim:'Twin Motor Ultra', count:580, airSuspension:true},
-    {trim:'Twin Motor Performance Ultra', count:96},
-    {trim:'Single Motor Ultra', count:50, airSuspension:false, variant:'No Air Sus'},
+    {trim:'Twin Motor Performance Ultra', count:95},
+    {trim:'Single Motor Ultra', count:52, airSuspension:false, variant:'No Air Sus'},
     {trim:'Single Motor Plus', count:48},
     {trim:'Twin Motor Ultra', count:17, airSuspension:false, variant:'No Air Sus'},
     {trim:'Twin Motor Plus', count:13}
@@ -18614,7 +18614,7 @@ function syncLoginUpdateStamp(){
   time.textContent = `${updatedAt} 기준`;
   badge.setAttribute('aria-label', `업데이트 ${updatedAt} 기준`);
 }
-let RESERVATION_UPDATED_AT = '2026-12-12 10:01';
+let RESERVATION_UPDATED_AT = '2026-12-12 14:00';
 function formatDeploymentUpdatedAt(value){
   const date = new Date(value);
   if(Number.isNaN(date.getTime())) return null;
