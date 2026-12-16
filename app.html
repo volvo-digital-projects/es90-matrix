@@ -17280,13 +17280,13 @@ const ES_AIR_SUSPENSION_OPTION_PRICES = {
   'Twin Motor Ultra': 3000000
 };
 const ES90_RESULT_TRIM_OPTIONS = [
-  {trim:'Single Motor Plus', airSuspension:false, label:'Single Motor ER Plus'},
+  {trim:'Single Motor Plus', airSuspension:false, label:'Single Motor ER Plus', suspensionLabel:'Standard Suspension'},
   {trim:'Single Motor Ultra', airSuspension:false, label:'Single Motor ER Ultra', suspensionLabel:'No Air Sus'},
   {trim:'Single Motor Ultra', airSuspension:true, label:'Single Motor ER Ultra', suspensionLabel:'Air Sus'},
-  {trim:'Twin Motor Plus', airSuspension:false, label:'Twin Motor Plus'},
+  {trim:'Twin Motor Plus', airSuspension:false, label:'Twin Motor Plus', suspensionLabel:'Standard Suspension'},
   {trim:'Twin Motor Ultra', airSuspension:false, label:'Twin Motor Ultra', suspensionLabel:'No Air Sus'},
   {trim:'Twin Motor Ultra', airSuspension:true, label:'Twin Motor Ultra', suspensionLabel:'Air Sus'},
-  {trim:'Twin Motor Performance Ultra', airSuspension:false, label:'Twin Performance Ultra'}
+  {trim:'Twin Motor Performance Ultra', airSuspension:false, label:'Twin Performance Ultra', suspensionLabel:'Air Suspension'}
 ];
 let SELECTED_ES_AIR_SUSPENSION_TRIMS = new Set();
 
@@ -17353,6 +17353,12 @@ function suspensionDisplayLabel(label){
   if(label==='Air Sus') return 'Air Suspension';
   if(label==='No Air Sus') return 'Standard Suspension';
   return label;
+}
+function es90SuspensionBadge(item, className){
+  const hasAir = item.trim==='Twin Motor Performance Ultra' || item.airSuspension===true;
+  const kind = hasAir ? 'air' : 'standard';
+  const label = hasAir ? 'Air Suspension' : 'Standard Suspension';
+  return `<span class="${className}" data-suspension="${kind}">${label}</span>`;
 }
 function selectEs90ResultTrim(event, trim, suspensionMode){
   if(event){ event.preventDefault(); event.stopPropagation(); }
@@ -19226,7 +19232,7 @@ function renderStep1(){
               <div class="waitlist-bar-fill${isTop?'':' navy'}" data-h="${h}" style="height:0%;"></div>
             </div>
             <div class="waitlist-bar-count"><span class="waitlist-bar-pct">${pct}%</span></div>
-            <div class="waitlist-bar-label">${es90TrimMenuDisplay(t.trim)}${(t.trim==='Single Motor Ultra'||t.trim==='Twin Motor Ultra')?`<span class="waitlist-bar-variant"><span class="waitlist-suspension-badge" data-suspension="${t.airSuspension?'air':'standard'}">${t.airSuspension?'Air Suspension':'Standard Suspension'}</span></span>`:''}</div>
+            <div class="waitlist-bar-label">${es90TrimMenuDisplay(t.trim)}<span class="waitlist-bar-variant">${es90SuspensionBadge(t,'waitlist-suspension-badge')}</span></div>
           </div>`;
         }).join('')}
       </div>
@@ -19262,7 +19268,7 @@ function renderStep1(){
                 <div class="trim-badge" style="margin-bottom:0;font-family:'Paperlogy','VolvoCentum SemiBold','VolvoCentum',sans-serif;">Volvo ES90</div>
                 ${isReservationBest ? `<div class="waitlist-best-label" style="margin-bottom:0;">★ 실시간 BEST</div>` : ''}
               </div>
-              <div class="trim-name" style="font-family:'Paperlogy','VolvoCentum SemiBold','VolvoCentum',sans-serif;">${es90TrimDisplay(trim)}${item.variant?`<span class="trim-variant-badge" data-suspension="${item.airSuspension?'air':'standard'}">${suspensionDisplayLabel(item.variant)}</span>`:''}</div>
+              <div class="trim-name" style="font-family:'Paperlogy','VolvoCentum SemiBold','VolvoCentum',sans-serif;">${es90TrimDisplay(trim)}${es90SuspensionBadge(item,'trim-variant-badge')}</div>
             </div>
             <div class="trim-card-thumb"><img src="${es90TrimImage(trim)}" alt="${es90TrimDisplay(trim)} 차량" width="768" height="432" loading="eager" decoding="sync" fetchpriority="high"></div>
             <div class="trim-card-right">
