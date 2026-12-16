@@ -993,6 +993,16 @@ body.step3-results-active .content{
   vertical-align:2px;
   white-space:nowrap;
 }
+#panel1 .trim-variant-badge[data-suspension="air"]{
+  color:#335d83;
+  background:#edf5fc;
+  border-color:#b9d1e7;
+}
+#panel1 .trim-variant-badge[data-suspension="standard"]{
+  color:#3e6a60;
+  background:#eef7f3;
+  border-color:#bfd8ce;
+}
 #panel1 .trim-split-col.is-ultra .trim-card-thumb{flex:0 0 62px;width:62px;height:40px;}
 #panel1 .trim-split-col.is-ultra .trim-card-right{min-width:98px;}
 #panel1 .trim-split-col.is-ultra .trim-price-big{width:98px;height:40px;padding:0 6px;}
@@ -17336,6 +17346,11 @@ function toggleEs90ResultTrimMenu(event){
   requestAnimationFrame(()=>document.addEventListener('pointerdown',window._es90MenuOutsideHandler));
 }
 
+function suspensionDisplayLabel(label){
+  if(label==='Air Sus') return 'Air Suspension';
+  if(label==='No Air Sus') return 'Standard Suspension';
+  return label;
+}
 function selectEs90ResultTrim(event, trim, suspensionMode){
   if(event){ event.preventDefault(); event.stopPropagation(); }
   if(window._es90MenuOutsideHandler){
@@ -19208,7 +19223,7 @@ function renderStep1(){
               <div class="waitlist-bar-fill${isTop?'':' navy'}" data-h="${h}" style="height:0%;"></div>
             </div>
             <div class="waitlist-bar-count"><span class="waitlist-bar-pct">${pct}%</span></div>
-            <div class="waitlist-bar-label">${es90TrimMenuDisplay(t.trim)}${t.variant?`<span class="waitlist-bar-variant">${t.variant}</span>`:''}</div>
+            <div class="waitlist-bar-label">${es90TrimMenuDisplay(t.trim)}${t.variant?`<span class="waitlist-bar-variant">${suspensionDisplayLabel(t.variant)}</span>`:''}</div>
           </div>`;
         }).join('')}
       </div>
@@ -19244,7 +19259,7 @@ function renderStep1(){
                 <div class="trim-badge" style="margin-bottom:0;font-family:'Paperlogy','VolvoCentum SemiBold','VolvoCentum',sans-serif;">Volvo ES90</div>
                 ${isReservationBest ? `<div class="waitlist-best-label" style="margin-bottom:0;">★ 실시간 BEST</div>` : ''}
               </div>
-              <div class="trim-name" style="font-family:'Paperlogy','VolvoCentum SemiBold','VolvoCentum',sans-serif;">${es90TrimDisplay(trim)}${item.variant?`<span class="trim-variant-badge">${item.variant}</span>`:''}</div>
+              <div class="trim-name" style="font-family:'Paperlogy','VolvoCentum SemiBold','VolvoCentum',sans-serif;">${es90TrimDisplay(trim)}${item.variant?`<span class="trim-variant-badge" data-suspension="${item.airSuspension?'air':'standard'}">${suspensionDisplayLabel(item.variant)}</span>`:''}</div>
             </div>
             <div class="trim-card-thumb"><img src="${es90TrimImage(trim)}" alt="${es90TrimDisplay(trim)} 차량" width="768" height="432" loading="eager" decoding="sync" fetchpriority="high"></div>
             <div class="trim-card-right">
@@ -19618,14 +19633,14 @@ if(score.priceDiff !== null){
               <button type="button" class="hero-es-trim-trigger" aria-label="ES90 트림 변경" aria-haspopup="listbox" onclick="toggleEs90ResultTrimMenu(event)">
                 <span class="hero-es-trim-selected">
                   <span class="hero-es-trim-selected-main">${selectedEs90ResultTrim?.label||es90TrimMenuDisplay(es90Trim)}</span>
-                  ${selectedEs90ResultTrim?.suspensionLabel?`<span class="hero-es-trim-selected-sub">${selectedEs90ResultTrim.suspensionLabel}</span>`:''}
+                  ${selectedEs90ResultTrim?.suspensionLabel?`<span class="hero-es-trim-selected-sub">${suspensionDisplayLabel(selectedEs90ResultTrim.suspensionLabel)}</span>`:''}
                 </span>
               </button>
               <div class="hero-es-trim-menu" role="listbox" aria-label="ES90 트림 목록">
                 ${ES90_RESULT_TRIM_OPTIONS.map(item=>{
                   const selectedAirSuspension = SELECTED_ES_AIR_SUSPENSION_TRIMS.has(item.trim);
                   const isSelected = item.trim===es90Trim && item.airSuspension===selectedAirSuspension;
-                  return `<button type="button" class="hero-es-trim-option${isSelected?' is-selected':''}" role="option" aria-selected="${isSelected}" onclick="selectEs90ResultTrim(event,'${item.trim}','${item.airSuspension?'air':'standard'}')"><span class="hero-es-trim-option-main">${item.label}</span>${item.suspensionLabel?`<span class="hero-es-trim-option-sub">${item.suspensionLabel}</span>`:''}</button>`;
+                  return `<button type="button" class="hero-es-trim-option${isSelected?' is-selected':''}" role="option" aria-selected="${isSelected}" onclick="selectEs90ResultTrim(event,'${item.trim}','${item.airSuspension?'air':'standard'}')"><span class="hero-es-trim-option-main">${item.label}</span>${item.suspensionLabel?`<span class="hero-es-trim-option-sub">${suspensionDisplayLabel(item.suspensionLabel)}</span>`:''}</button>`;
                 }).join('')}
               </div>
             </div>
