@@ -5,7 +5,7 @@
     "paymentUrl": "https://ev.or.kr/nportal/buySupprt/initSubsidyPaymentCheckAction.do",
     "priceUrl": "https://ev.or.kr/nportal/buySupprt/initPsLocalCarPirceAction.do"
   },
-  "checkedAt": "2026-12-21T07:10:22+09:00",
+  "checkedAt": "2026-12-21T10:29:48+09:00",
   "year": 2026,
   "vehicleType": "전기승용",
   "allocationBasis": "전기승용 전체",
@@ -123,8 +123,8 @@
       "sido": "인천광역시",
       "sigungu": "인천광역시",
       "announced": 9036,
-      "received": 9128,
-      "selected": 9128,
+      "received": 9129,
+      "selected": 9129,
       "delivered": 9128,
       "selectionRemaining": 0,
       "remaining": 0,
@@ -138,8 +138,8 @@
         "general": 5645,
         "priority": 2988,
         "taxi": 346,
-        "corporate": 149,
-        "total": 9128
+        "corporate": 150,
+        "total": 9129
       }
     },
     {
@@ -1872,7 +1872,7 @@
       "announced": 120,
       "received": 195,
       "selected": 194,
-      "delivered": 131,
+      "delivered": 132,
       "selectionRemaining": 0,
       "remaining": 0,
       "nationalMaxManwon": 648,
@@ -2094,10 +2094,10 @@
       "sido": "경상북도",
       "sigungu": "영천시",
       "announced": 728,
-      "received": 434,
-      "selected": 433,
+      "received": 433,
+      "selected": 432,
       "delivered": 428,
-      "selectionRemaining": 295,
+      "selectionRemaining": 296,
       "remaining": 300,
       "nationalMaxManwon": 648,
       "localMaxManwon": 667,
