@@ -122,8 +122,11 @@ def read_report(user_id: str, password: str) -> tuple[int, list[dict]]:
         raise RuntimeError("Daily Report에서 ES90 트림 표를 찾지 못했습니다.")
 
     extracted = []
-    for offset in range(7):
-        row = rows[start + offset]
+    total_row = None
+    for offset, row in enumerate(rows[start:]):
+        if row and "ES90 Total" in row[0]:
+            total_row = row
+            break
         source_trim = row[1] if offset == 0 else row[0]
         if source_trim not in TRIM_MAP:
             raise RuntimeError(f"예상하지 못한 ES90 트림입니다: {source_trim}")
@@ -139,11 +142,19 @@ def read_report(user_id: str, password: str) -> tuple[int, list[dict]]:
             item["airSuspension"] = air_suspension
             if air_suspension is False:
                 item["variant"] = "No Air Sus"
-        extracted.append(item)
+        existing = next(
+            (entry for entry in extracted
+             if entry["trim"] == display_trim
+             and entry.get("airSuspension") == air_suspension),
+            None,
+        )
+        if existing is None:
+            extracted.append(item)
+        else:
+            existing["count"] += item["count"]
 
-    total_row = rows[start + 7]
-    if "ES90 Total" not in total_row[0]:
-        raise RuntimeError(f"ES90 합계 행을 찾지 못했습니다: {total_row[:2]!r}")
+    if total_row is None:
+        raise RuntimeError("ES90 합계 행을 찾지 못했습니다.")
     report_total = int(total_row[5].replace(",", ""))
     calculated_total = sum(item["count"] for item in extracted)
     if report_total != calculated_total:
