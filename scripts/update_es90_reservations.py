@@ -143,7 +143,7 @@ def read_report(user_id: str, password: str) -> tuple[int, list[dict]]:
 
     total_row = rows[start + 7]
     if "ES90 Total" not in total_row[0]:
-        raise RuntimeError("ES90 합계 행을 찾지 못했습니다.")
+        raise RuntimeError(f"ES90 합계 행을 찾지 못했습니다: {total_row[:2]!r}")
     report_total = int(total_row[5].replace(",", ""))
     calculated_total = sum(item["count"] for item in extracted)
     if report_total != calculated_total:
