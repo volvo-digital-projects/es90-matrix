@@ -18,10 +18,12 @@ REPORT_URL = "https://sales.volvocars.kr/09/10/01/report_v2.asp"
 TRIM_MAP = {
     "Single Motor ER Plus": ("Single Motor Plus", None),
     "Single Motor ER Ult": ("Single Motor Ultra", True),
+    "Single Motor ER Ult (Std. Sus)": ("Single Motor Ultra", False),
     "Single Motor ER Ult (No Air Sus)": ("Single Motor Ultra", False),
     "Twin Motor Performance Ult": ("Twin Motor Performance Ultra", None),
     "Twin Motor Plus": ("Twin Motor Plus", None),
     "Twin Motor Ult": ("Twin Motor Ultra", True),
+    "Twin Motor Ult (Std. Sus)": ("Twin Motor Ultra", False),
     "Twin Motor Ult (No Air Sus)": ("Twin Motor Ultra", False),
 }
 
